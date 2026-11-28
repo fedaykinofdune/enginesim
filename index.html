@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EngineSim Pulse Lab</title>
+<meta name="description" content="Engine sound lab: hear how firing order, crank layout, cylinder count and exhaust design shape the note.">
+<meta name="theme-color" content="#0f2128">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">ENGINESIM<span>PULSE LAB</span></div>
+    <div class="ab" role="group" aria-label="Compare slots">
+      <button id="slotA" class="slot" aria-pressed="true"><b>A</b><span id="slotAName">—</span></button>
+      <button id="slotB" class="slot" aria-pressed="false"><b>B</b><span id="slotBName">—</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow"><span id="eyebrow">I4 / FLAT-PLANE</span><span class="dot">·</span><span id="example" class="ex"></span></div>
+    <h1><span id="h1a">Four throws.</span> <span id="h1b" class="acc">One plane.</span></h1>
+    <p class="sub" id="sub"></p>
+  </section>
+
+  <section class="stage" id="stage">
+    <div class="labels" id="labels"></div>
+    <div class="stage-tools">
+      <button id="viewBtn" class="chip" aria-pressed="false">CRANK</button>
+      <button id="spinBtn" class="chip" aria-pressed="true">ORBIT</button>
+    </div>
+    <div class="status" id="status"></div>
+    <button class="key" id="keyBtn" aria-label="Start or stop the engine"><span class="ring"></span><span class="kl" id="keyLbl">START</span></button>
+    <div class="pedal" id="pedal" role="slider" aria-label="Throttle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div class="fill" id="pedalFill"></div>
+      <div class="pl"><span id="pedalPct">0</span><small>%</small></div>
+      <div class="pt">THROTTLE</div>
+    </div>
+    <div class="start-overlay" id="startOverlay">
+      <button id="startBig" class="start-big">
+        <span class="sb1">Tap to start</span>
+        <span class="sb2">Sound on. Headphones bring out the low end.</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="timeline" id="timeline" aria-label="Firing timeline"></section>
+
+  <section class="readout">
+    <div class="ro">
+      <div class="lbl" id="modeLbl">FREE REV</div>
+      <div class="big"><span id="rpm">0</span><small> rpm</small></div>
+    </div>
+    <div class="ro right">
+      <div class="lbl">TOTAL FIRINGS / SECOND</div>
+      <div class="big acc" id="fps">0.0</div>
+    </div>
+    <div class="gauges" id="gauges"></div>
+  </section>
+
+  <section class="modebar">
+    <div class="modes" role="group" aria-label="Run mode">
+      <button data-mode="free" aria-pressed="true">REV</button>
+      <button data-mode="hold" aria-pressed="false">HOLD RPM</button>
+      <button data-mode="slow" aria-pressed="false">SLOW-MO</button>
+      <button data-mode="drive" aria-pressed="false">PULL</button>
+    </div>
+    <div class="modectl" id="modectl"></div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Panels">
+    <button data-panel="garage">GARAGE</button>
+    <button data-panel="exhaust">EXHAUST</button>
+    <button data-panel="intake">INTAKE</button>
+    <button data-panel="tune">TUNE</button>
+    <button data-panel="sound">SOUND</button>
+    <button data-panel="lab">LAB</button>
+    <button data-panel="learn">LEARN</button>
+  </nav>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Garage</h2>
+      <button class="close" id="sheetClose" aria-label="Close panel">CLOSE</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
