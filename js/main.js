@@ -352,6 +352,6 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // PWA: offline cache (ignored where service workers are unavailable)
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+if ('serviceWorker' in navigator && location.protocol === 'https:' && window.self === window.top) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
